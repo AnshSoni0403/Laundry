@@ -1,0 +1,45 @@
+:root {
+  --hero: #103e39;
+  --hero-text: #fff;
+  --background: color-mix(in srgb, var(--hero) 8%, #fff);
+  --ink: color-mix(in srgb, var(--hero) 35%, #182023);
+  --line: color-mix(in srgb, var(--hero) 18%, #eee);
+  --input-line: color-mix(in srgb, var(--hero) 35%, #777);
+  color-scheme: light;
+  font: 100%/1.55 "Noto Sans Gujarati", "Shruti", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--background);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 36rem); margin: 2rem auto 3rem; }
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.25; margin-bottom: 1.2rem; }
+h2 { font-size: 1.4rem; }
+.total, .panel { border-radius: 1.25rem; padding: clamp(1rem, 4vw, 1.6rem); margin-bottom: 1rem; }
+.total { background: var(--hero); color: var(--hero-text); }
+.total p { font-size: clamp(2.1rem, 9vw, 3.6rem); font-weight: 750; overflow-wrap: anywhere; }
+.panel { background: #fff; border: 1px solid var(--line); }
+form { display: grid; gap: .45rem; margin-top: 1rem; }
+label, input, button, li, #empty, #status, dialog p { font-size: 1.25rem; }
+input, button { width: 100%; min-width: 0; min-height: 3.4rem; font-family: inherit; border-radius: .7rem; padding: .5rem .8rem; }
+input { border: 1px solid var(--input-line); color: inherit; background: white; margin-bottom: .4rem; }
+button { border: 0; background: var(--hero); color: var(--hero-text); font-weight: 700; cursor: pointer; }
+#theme { width: 6rem; height: 3.4rem; padding: .25rem; cursor: pointer; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #b05a14; outline-offset: 3px; }
+#status:not(:empty), #empty { margin-top: .7rem; }
+#status[data-error] { color: #a42f24; }
+ul { list-style: none; padding: 0; }
+li { border-top: 1px solid var(--line); padding: .7rem 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; }
+li:first-child { margin-top: .7rem; }
+li:last-child { padding-bottom: 0; }
+.settings { display: grid; gap: .6rem; }
+.danger-outline { background: white; border: 1px solid currentColor; color: #a42f24; }
+.danger { background: #a42f24; color: white; }
+.secondary { background: var(--background); color: var(--ink); }
+dialog { width: min(100% - 2rem, 28rem); padding: 1.4rem; border: 1px solid var(--line); border-radius: 1.25rem; color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / 55%); }
+dialog p { margin-top: .65rem; }
+#reset-status { color: #a42f24; }
+#reset-status:empty { display: none; }

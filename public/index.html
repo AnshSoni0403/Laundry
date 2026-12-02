@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e39">
+  <title>ધોબીનું ખાતું</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>ધોબીનું ખાતું</h1></header>
+    <section class="total" aria-labelledby="total-label">
+      <h2 id="total-label">અત્યાર સુધી આપેલી કુલ રકમ</h2>
+      <p id="total">—</p>
+    </section>
+    <section class="panel" aria-labelledby="new-payment">
+      <h2 id="new-payment">રકમ ઉમેરો</h2>
+      <form id="payment">
+        <label for="date">તારીખ</label>
+        <input id="date" type="date" required>
+        <label for="amount">રકમ (રૂપિયા)</label>
+        <input id="amount" type="text" inputmode="decimal" maxlength="16" autocomplete="off" required placeholder="દા.ત. ૧૫૦">
+        <button id="save" type="submit">રકમ સાચવો</button>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="history">
+      <h2 id="history">તારીખ પ્રમાણે હિસાબ</h2>
+      <p id="empty" hidden>હજુ કોઈ રકમ નોંધાઈ નથી.</p>
+      <ul id="days"></ul>
+    </section>
+    <section class="panel settings" aria-label="સેટિંગ્સ">
+      <label for="theme">એપનો રંગ</label>
+      <input id="theme" type="color" value="#103e39">
+      <button id="reset" class="danger-outline" type="button">ખાતું શૂન્ય કરો</button>
+    </section>
+    <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+      <h2 id="reset-title">ખાતું શૂન્ય કરવું છે?</h2>
+      <p id="reset-description">બધી નોંધાયેલી ચુકવણીઓ કાયમ માટે કાઢી નાખવામાં આવશે અને કુલ રકમ ₹૦ થશે.</p>
+      <p id="reset-status" role="status"></p>
+      <form method="dialog">
+        <button id="cancel-reset" class="secondary" value="cancel" autofocus>રદ કરો</button>
+        <button id="confirm-reset" class="danger" type="button">હા, ખાતું શૂન્ય કરો</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
