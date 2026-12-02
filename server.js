@@ -54,13 +54,16 @@ function openMongo(uri) {
 }
 
 let store;
-try {
-  store = process.env.MONGODB_URI ? openMongo(process.env.MONGODB_URI) : openSQLite();
-} catch (error) {
-  console.error(process.env.MONGODB_URI
-    ? 'MongoDB configuration failed. Check MONGODB_URI and run npm install.'
-    : error);
-  process.exit(1);
+const mongoUri = process.env.MONGODB_URI?.trim();
+
+function mongoIssue(error) {
+  if (error.name === 'MongoParseError' || error.name === 'MongoInvalidArgumentError' ||
+      ['ENOTFOUND', 'ENODATA', 'EBADNAME'].includes(error.code)) return 'database_configuration';
+  if ([13, 18, 8000].includes(error.code)) return 'database_access_denied';
+  if (error.name === 'MongoServerSelectionError' || error.name === 'MongoNetworkError') {
+    return 'database_unreachable';
+  }
+  return 'database_error';
 }
 
 const files = new Map([
@@ -112,6 +115,7 @@ async function handleRequest(req, res) {
   try {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     if (pathname === '/api/ledger') {
+      store ??= mongoUri ? openMongo(mongoUri) : openSQLite();
       if (req.method === 'GET') return json(res, 200, await ledger());
       if (req.method === 'POST') return await addPayment(req, res);
       if (req.method === 'DELETE') {
@@ -126,7 +130,12 @@ async function handleRequest(req, res) {
     res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
     res.end(content);
   } catch (error) {
-    console.error(process.env.MONGODB_URI ? 'Laundry request failed while using MongoDB.' : error);
+    if (mongoUri && req.url?.split('?')[0] === '/api/ledger' && !res.headersSent) {
+      const issue = mongoIssue(error);
+      console.error(`Laundry database request failed: ${issue}`);
+      return json(res, 503, { error: issue });
+    }
+    console.error(error);
     if (!res.headersSent) json(res, 500, { error: 'server_error' });
     else res.end();
   }
